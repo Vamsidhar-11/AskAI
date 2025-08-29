@@ -1,0 +1,60 @@
+AskAI – Documentation
+Overview:
+
+AskAI is a simple Generative AI app built with Streamlit and LangChain.
+It uses Ollama LLMs to provide natural language responses to user queries.
+
+
+System Flow:
+User enters a question in the Streamlit input box.
+The question is passed into a LangChain ChatPromptTemplate.
+The template formats the input as:
+System message: Defines AI behavior.
+User message: Inserts user question.
+The formatted input is sent to an Ollama LLM (gemma3:1b).
+The output is parsed using StrOutputParser.
+The final answer is displayed in the Streamlit app.
+
+
+Requirements:
+Python 3.10+
+Streamlit
+LangChain
+Ollama
+python-dotenv
+
+
+Setup Instructions:
+Clone the repository.
+Create a virtual environment.
+Install dependencies from requirements.txt.
+Set up .env with your LangChain API key.
+
+
+Run:
+streamlit run app.py
+
+
+Usage Example:
+Start the app.
+Enter: "What is the capital of France?"
+Response: "The capital of France is Paris."
+
+
+Customization:
+Change the Ollama model in:
+llm = Ollama(model="gemma3:1b")
+Example alternatives: llama3:8b, mistral:7b, etc.
+Modify the system prompt in:
+("system", "you are a helpful ai assistant, so respond the questions that user asked")
+
+
+Future Enhancements:
+Add chat history memory.
+Allow model selection from UI.
+Add streaming responses for better interactivity.
+Deploy on cloud platforms (Streamlit Cloud, HuggingFace Spaces, etc.).
+
+
+Author:
+Developed by Vamsidhar
